@@ -1,0 +1,31 @@
+.actions-row {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+  align-items: center;
+}
+
+.preview {
+  margin-bottom: 8px;
+  ion-img {
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 4px;
+  }
+}
+
+.coords {
+  margin-bottom: 8px;
+}
+
+.small {
+  font-size: 11px;
+  color: var(--ion-color-medium);
+}
+
+.entry-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

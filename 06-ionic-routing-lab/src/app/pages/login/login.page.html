@@ -1,0 +1,11 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Login (Demo)</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-button expand="block" (click)="login()">Login</ion-button>
+  <ion-button expand="block" fill="outline" (click)="logout()">Clear Token</ion-button>
+  <ion-item lines="none"><ion-label>Token: {{ ls.getItem('demo_token') || '(none)' }}</ion-label></ion-item>
+</ion-content>

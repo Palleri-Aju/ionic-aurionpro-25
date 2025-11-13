@@ -1,0 +1,16 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Home</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-button routerLink="/list" routerDirection="forward">Go to List</ion-button>
+  <ion-button [routerLink]="['/details', 42]" [state]="{ from: 'home' }" routerDirection="forward">
+    Details(42) with state
+  </ion-button>
+  <ion-button routerLink="/compose" routerDirection="forward">Compose (dirty guard)</ion-button>
+  <ion-button routerLink="/tabs" routerDirection="root">Enter Tabs (new root)</ion-button>
+  <ion-button routerLink="/menu" routerDirection="root">Enter Side Menu Shell</ion-button>
+  <ion-button routerLink="/protected" routerDirection="forward">Try Protected</ion-button>
+</ion-content>

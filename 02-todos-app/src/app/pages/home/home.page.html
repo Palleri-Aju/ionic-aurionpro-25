@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Todos</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let t of todos()">
+      <ion-checkbox slot="start" [checked]="t.done" (ionChange) ="toggle(t.id)"></ion-checkbox>
+      <ion-label [style.textDecoration]="t.done?'line-through':'none'">{{t.title}}</ion-label>
+      <ion-button fill="outline" color="primary" (click)="editTodo(t.id)">Edit</ion-button>
+      <ion-button fill="solid" color="danger" (click)="removeTodo(t.id)">Delete</ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" >
+    <ion-fab-button (click)="addTodo()">
+      <ion-icon name="play-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-chip color="tertiary">Total: {{todosCountSignal()}}</ion-chip>
+    <ion-chip color="success">Completed : {{completedCountSignal()}}</ion-chip>
+  </ion-toolbar>
+</ion-footer>

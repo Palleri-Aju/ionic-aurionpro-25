@@ -1,0 +1,7 @@
+{
+  "name": "04-contact-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

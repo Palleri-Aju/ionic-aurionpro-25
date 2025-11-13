@@ -1,0 +1,7 @@
+{
+  "name": "06-ionic-routing-lab",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-button slot="start" (click)="back()">Back</ion-button>
+    <ion-title>
+      <strong>Add Form</strong>
+      </ion-title>
+    <ion-button slot="end" color ="warning" (click)="save()">Save</ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content >
+  <form [formGroup]="form">
+    <ion-item class="ion-padding">
+    <ion-input label="Enter Todo" 
+                labelPlacement="floating" 
+                placeholder="Enter Todo task"
+                formControlName="title">
+    </ion-input>
+  </ion-item>
+  </form>
+</ion-content>

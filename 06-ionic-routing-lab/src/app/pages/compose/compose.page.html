@@ -1,0 +1,14 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Compose</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-textarea [(ngModel)]="note" placeholder="Type something..."></ion-textarea>
+  <p class="ion-padding-top">Dirty? {{ isDirty() }}</p>
+  <ion-note color="medium">Try to go back with text entered — guard will ask.</ion-note>
+</ion-content>

@@ -1,0 +1,107 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Travel Journal</ion-title>
+    <ion-badge slot="end" color="primary">
+      {{ vm.entriesCount() }}
+    </ion-badge>
+  </ion-toolbar>
+
+  <ion-toolbar *ngIf="!vm.isOnline()" color="danger">
+    <ion-title size="small">
+      Offline – entries saved locally
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Draft -->
+  <ion-item lines="full">
+    <ion-label position="stacked">Note</ion-label>
+    <ion-textarea
+      autoGrow="true"
+      placeholder="Write something about this moment..."
+      [value]="vm.note()"
+      (ionInput)="vm.setNote($any($event.target).value)"
+    ></ion-textarea>
+  </ion-item>
+
+  <div class="actions-row">
+    <ion-button size="small" (click)="vm.pickPhoto()">
+      <ion-icon slot="start" name="camera"></ion-icon>
+      Photo
+    </ion-button>
+
+    <ion-button size="small" (click)="vm.grabLocation()">
+      <ion-icon slot="start" name="locate"></ion-icon>
+      Location
+    </ion-button>
+
+    <ion-button
+      size="small"
+      color="success"
+      [disabled]="!vm.hasDraft()"
+      (click)="vm.saveEntry()"
+    >
+      Save
+    </ion-button>
+  </div>
+
+  <div class="preview" *ngIf="vm.photoWebPath()">
+    <ion-label>Preview:</ion-label>
+    <ion-img [src]="vm.photoWebPath()"></ion-img>
+  </div>
+
+  <div class="coords" *ngIf="vm.lat() && vm.lng()">
+    <ion-text color="medium">
+      📍 {{ vm.lat() | number: '1.4-4' }},
+      {{ vm.lng() | number: '1.4-4' }}
+    </ion-text>
+  </div>
+
+  <!-- Entries -->
+
+  <ion-list *ngIf="vm.entries().length > 0">
+    <ion-item
+      *ngFor="let entry of vm.entries(); trackBy: trackById"
+      lines="inset"
+    >
+      <ion-thumbnail slot="start" *ngIf="entry.photoWebPath">
+        <ion-img [src]="entry.photoWebPath"></ion-img>
+      </ion-thumbnail>
+
+      <ion-label>
+        <h2>{{ entry.createdAt | date: 'medium' }}</h2>
+        <p>{{ entry.note || '(No note)' }}</p>
+        <p *ngIf="entry.lat && entry.lng" class="small">
+          📍 {{ entry.lat | number: '1.4-4' }},
+          {{ entry.lng | number: '1.4-4' }}
+        </p>
+      </ion-label>
+
+      <div slot="end" class="entry-actions">
+        <ion-button
+          fill="clear"
+          size="small"
+          (click)="vm.shareEntry(entry)"
+        >
+          <ion-icon slot="icon-only" name="share-social"></ion-icon>
+        </ion-button>
+
+        <ion-button
+          fill="clear"
+          size="small"
+          color="danger"
+          (click)="vm.deleteEntry(entry.id)"
+        >
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-item>
+  </ion-list>
+
+  <ion-item *ngIf="vm.entries().length === 0">
+    <ion-label color="medium">
+      No entries yet. Capture a moment to get started.
+    </ion-label>
+  </ion-item>
+</ion-content>

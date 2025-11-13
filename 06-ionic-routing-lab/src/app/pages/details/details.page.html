@@ -1,0 +1,14 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/list"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Details {{ id }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p>Opened from: {{ fromState }}</p>
+  <ion-button (click)="goBack()" routerDirection="back">Back (programmatic)</ion-button>
+  <ion-button routerLink="/home" routerDirection="root">Go Home (root)</ion-button>
+</ion-content>

@@ -1,0 +1,22 @@
+<ion-list>
+  <ion-item button (click)="select('today')">
+    <ion-icon slot="start" name="today-outline"></ion-icon>
+    <ion-label>Today</ion-label>
+  </ion-item>
+  <ion-item button (click)="select('week')">
+    <ion-icon slot="start" name="calendar-outline"></ion-icon>
+    <ion-label>Current Week</ion-label>
+  </ion-item>
+  <ion-item button (click)="select('month')">
+    <ion-icon slot="start" name="funnel-outline"></ion-icon>
+    <ion-label>Current Month</ion-label>
+  </ion-item>
+  <ion-item button (click)="select('older')">
+    <ion-icon slot="start" name="time-outline"></ion-icon>
+    <ion-label>Older</ion-label>
+  </ion-item>
+  <ion-item button (click)="select('all')">
+    <ion-icon slot="start" name="globe-outline"></ion-icon>
+    <ion-label>All</ion-label>
+  </ion-item>
+</ion-list>

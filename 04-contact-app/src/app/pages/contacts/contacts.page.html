@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>My Contacts</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">Logout</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item *ngFor="let c of contacts()">
+      <ion-avatar slot="start" *ngIf="c.photoUrl">
+        <img [src]="c.photoUrl" />
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ c.firstName }} {{ c.lastName }}</h2>
+        <p *ngIf="c.email">{{ c.email }}</p>
+        <p *ngIf="c.phone">{{ c.phone }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
